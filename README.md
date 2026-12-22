@@ -1,42 +1,129 @@
-# AI Data Analyst Agent
+# 🤖 AI Data Analyst Agent
 
-Ask questions about a CSV in plain English. An LLM writes pandas code,
-the app checks and runs it, and shows the answer, chart and code.
+An AI-powered Data Analyst Agent that allows users to analyze CSV datasets using natural language questions. It automatically generates Python Pandas code, executes the analysis, and displays results with charts and code.
 
-## Why
-Simple business questions often wait for someone who can code.
+## 🚀 Project Overview
 
-## How it works
-1. `app.py` loads the CSV and takes your question.
-2. `agent.py` sends the column names, types and 3 sample rows to the model.
-3. The model returns pandas code.
-4. `safety.py` rejects imports, file access and similar risks.
-5. The code runs on a copy of the data.
-6. On failure, the error goes back to the model (3 tries in total).
+The AI Data Analyst Agent simplifies data analysis by allowing users to ask business questions in plain English without writing SQL or Python manually.
 
-## Setup
-    python -m venv .venv
-    .venv\Scripts\activate        # Mac/Linux: source .venv/bin/activate
-    pip install -r requirements.txt
-    copy .env.example .env        # Mac/Linux: cp
-    streamlit run app.py
+## ✨ Key Features
 
-Get a free-tier key from Google AI Studio and put it in `.env`.
+- Upload and analyze CSV datasets.
+- Ask questions using natural language.
+- Generate Python Pandas code using an LLM.
+- Execute code with safety checks.
+- Display analytical results and visualizations.
+- Automatic error handling with up to 3 attempts.
+- Interactive Streamlit interface.
 
-## Test
-    python -m pytest
+## 🛠️ Technologies Used
 
-## Questions to try
-- Which city had the highest total sales?
-- Show monthly sales as a line chart.
+- Python
+- Pandas
+- Streamlit
+- Google Gemini API
+- Matplotlib
+- LLM Integration
+- Pytest
+
+## 🔄 Project Workflow
+
+```mermaid
+flowchart TD
+    A[Upload CSV Dataset] --> B[Ask Question in Plain English]
+    B --> C[AI Agent Receives Dataset Information]
+    C --> D[LLM Generates Pandas Code]
+    D --> E[Safety Validation]
+    E --> F{Code Valid?}
+    F -->|No| G[Return Error to LLM]
+    G --> D
+    F -->|Yes| H[Execute Code]
+    H --> I[Generate Results]
+    I --> J[Display Charts and Code]
+```
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart LR
+    A[User] --> B[Streamlit App]
+    B --> C[Agent.py]
+    C --> D[Google Gemini API]
+    D --> E[Generated Pandas Code]
+    E --> F[Safety.py]
+    F --> G[Execution Engine]
+    G --> H[Results and Charts]
+```
+
+## 📊 Analysis & Visualizations
+
+The project supports analytical questions such as:
+
+- Which city generated the highest total sales?
+- What are the monthly sales trends?
 - Which product sells the most units?
 
-The sample data is randomly generated, so it has no real business meaning.
+**Supported visualizations:**
+- Bar Charts
+- Line Charts
+- Sales Comparison Charts
+- Trend Analysis Charts
 
-## Limitations
-- The code check is not a real sandbox. Run it locally, with trusted files.
-- Sample rows are sent to the model, so do not upload private data.
-- Code can run without errors and still be wrong. Verify the results.
+## 📂 Project Structure
 
-## Next steps
-Docker sandbox, chat history, Excel support, accuracy test on 20 questions.
+```text
+AI-Data-Analyst-Agent/
+│
+├── app.py
+├── agent.py
+├── safety.py
+├── requirements.txt
+├── .env.example
+├── README.md
+└── tests/
+```
+
+## ⚙️ Installation & Execution
+
+```bash
+# Clone repository
+git clone YOUR_GITHUB_REPOSITORY_URL
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Configure API key in .env
+
+# Run application
+streamlit run app.py
+```
+
+## 🧪 Testing
+
+```bash
+python -m pytest
+```
+
+## ⚠️ Limitations
+
+- Code validation is not a complete security sandbox.
+- Avoid uploading confidential or private datasets.
+- AI-generated results should be verified for accuracy.
+- Sample data is randomly generated.
+
+## 🔮 Future Enhancements
+
+- Docker-based secure execution.
+- Chat history and conversation memory.
+- Excel file support.
+- Improved analytical accuracy testing.
+
+## 👨‍💻 Author
+
+**Sai Arun Pittala**
+
+Aspiring Data Analyst | Python | SQL | Power BI | Machine Learning
+
+---
+
+⭐ If you find this project useful, don't forget to star the repository!
